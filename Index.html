@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Total Battle Clan Portal</title>
+  <!-- Keep all existing <style> rules from your Index.html here -->
+  <style>
+    /* Paste the exact <style> block from your current Index.html */
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Backdrop -->
+  <div class="sidebar-backdrop" id="sidebar_backdrop"></div>
+
+  <!-- Left-Hand Collapsible Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-brand" id="sidebar_brand_text" translate="no">K000 [TAG]</span>
+      <button type="button" class="sidebar-toggle" id="desktop_toggle_btn" title="Collapse / Expand Menu" aria-label="Toggle Navigation">☰</button>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar_nav">
+      <button type="button" class="nav-item active" id="nav_home" data-target="home">
+        <span class="nav-icon">🏰</span>
+        <span class="nav-label" id="nav_home_label">Clan Home</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav_guide" data-target="guide">
+        <span class="nav-icon">🛡️</span>
+        <span class="nav-label">Clan Info &amp; Guides</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav_costs" data-target="costs">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Costs</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav_calc" data-target="calc">
+        <span class="nav-icon">🧮</span>
+        <span class="nav-label">Compensation Calculator</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav_tracker" data-target="tracker">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">Event Tracker</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav_mglevels" data-target="mglevels">
+        <span class="nav-icon">🔒</span>
+        <span class="nav-label">M and G Levels</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav_outlaws" data-target="outlaws">
+        <span class="nav-icon">🏴‍☠️</span>
+        <span class="nav-label">Outlaws</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav_chests" data-target="chests">
+        <span class="nav-icon">📦</span>
+        <span class="nav-label">Clan Chests</span>
+      </button>
+
+      <button type="button" class="nav-item" id="nav_links" data-target="links">
+        <span class="nav-icon">🔗</span>
+        <span class="nav-label">Useful Links</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer" id="sidebar_footer_text">
+      Kingdom #000 • [TAG]
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="main-wrapper">
+    <header class="mobile-topbar">
+      <div class="mobile-topbar-left">
+        <button type="button" class="sidebar-toggle" id="mobile_toggle_btn" aria-label="Open Navigation">☰</button>
+        <span class="mobile-topbar-title" id="mobile_page_title">Clan Home</span>
+      </div>
+    </header>
+
+    <main class="content-container">
+      <!-- Keep your existing Language Bar, Home Page, Guide Page, Costs Page,
+           Compensation Calculator, Event Tracker, M & G Levels, Outlaws,
+           Clan Chests, and Useful Links HTML sections here -->
+    </main>
+  </div>
+
+  <script>
+    /**
+     * ========================================================================
+     * PORTAL CONFIGURATION — CUSTOMIZE FOR YOUR CLAN
+     * ========================================================================
+     */
+    var PORTAL_CONFIG = {
+      // 1. Deployed Google Apps Script Web App URL (ends in /exec)
+      portalAppUrl: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
+
+      // 2. Clan Identity & Sidebar Labels
+      sidebarBrand: 'K000 [TAG]',
+      sidebarFooter: 'Kingdom #000 • [TAG]',
+      homeNavTitle: 'K000 [TAG] CLAN NAME',
+
+      // 3. Protected M & G Levels Login Credentials
+      mgLevelsAuth: {
+        username: 'ClanMember',
+        password: 'ChangeThisPassword123'
+      },
+
+      // 4. External Tool & Google Sheet Links
+      links: {
+        compensationCalculatorUrl: 'https://script.google.com/macros/s/YOUR_COMP_CALC_ID/exec',
+
+        eventTrackerEditUrl: 'https://docs.google.com/spreadsheets/d/YOUR_EVENT_TRACKER_SHEET_ID/edit?usp=sharing',
+        eventTrackerEmbedUrl: 'https://docs.google.com/spreadsheets/d/YOUR_EVENT_TRACKER_SHEET_ID/htmlview',
+
+        mgLevelsEditUrl: 'https://docs.google.com/spreadsheets/d/YOUR_MG_LEVELS_SHEET_ID/edit?gid=0#gid=0',
+        mgLevelsEmbedUrl: 'https://docs.google.com/spreadsheets/d/YOUR_MG_LEVELS_SHEET_ID/edit?gid=0&rm=minimal#gid=0',
+
+        outlawsEditUrl: 'https://docs.google.com/spreadsheets/d/YOUR_OUTLAWS_SHEET_ID/edit#gid=0',
+        outlawsEmbedUrl: 'https://docs.google.com/spreadsheets/d/YOUR_OUTLAWS_SHEET_ID/htmlview#gid=0',
+
+        clanChestsInviteUrl: 'https://clanchests.com/#invite=YOUR_CLANCHESTS_INVITE_CODE'
+      },
+
+      // 5. Clan Home Page Profile
+      clan: {
+        crest: '🛡️',
+        name: '[TAG] CLAN NAME',
+        wealth: '100,000,000',
+        might: '1,000,000,000',
+        kingdom: '#000',
+        capital: '(K:000 X:500 Y:500)',
+        maxMembers: '90',
+        leader: 'Clan Leader Name',
+        founded: '1 Jan 2026',
+        language: 'English',
+        type: 'Open / Request only',
+        leagueShield: '⚔️',
+        leagueBanner: 'Clan Division',
+        roeLine: 'We follow Kingdom ROE',
+        mottoLine: 'Add your clan motto or welcome message here.',
+        roles: [
+          { label: 'War Leader:', person: 'Player One', note: '' },
+          { label: 'Diplomat:', person: 'Player Two', note: '' },
+          { label: 'Recruiting:', person: 'Player Three / Player Four', note: '' }
+        ],
+        requirements: [
+          'Know and respect Kingdom ROE',
+          'Participate in clan events (Tin Man, Dark Omens, Olympus, Ragnarök)',
+          'Daily/weekly chest target (e.g. 10 chests daily or 70 a week)',
+          'Read and respond in clan chat',
+          'Minimum might requirement (e.g. 10M might)'
+        ],
+        recruitNote: 'Message our recruiters in-game if you would like to join.',
+        alliancesText: 'All ROE-abiding clans in our kingdom.',
+        vibeBanner: 'HAVE FUN, LEARN, GROW, AND SUPPORT YOUR CLANMATES!',
+        tinManSummons: '⏰ Tin Man Summons: +1 / +4 / +9 / -2',
+        chats: [
+          { tag: '- CLAN INFO', desc: 'Game guides, troop stacking, and event tips', openGuide: true },
+          { tag: '- ANCIENT VAULTS', desc: 'Post vault coordinates and levels during Ancients Treasure', openGuide: false },
+          { tag: '- ROLL CALL', desc: 'Let leadership know if you will be away', openGuide: false },
+          { tag: '- GUARDSMEN', desc: 'Track M and G levels for event planning', openGuide: false }
+        ]
+      }
+    };
+    /* Keep the rest of your existing JavaScript logic below, reading from PORTAL_CONFIG */
+  </script>
+</body>
+</html>
