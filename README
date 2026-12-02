@@ -1,0 +1,102 @@
+# Total Battle Clan Portal (Google Apps Script)
+
+A lightweight, mobile-friendly web portal for *Total Battle* clans built on **Google Apps Script** and **Google Sheets**. No app installation required—clan members open one link on phone or desktop to view guides, cost tables, event trackers, outlaw lists, chest tracking links, and update their Monster (`M`) and Guardsmen (`G`) levels directly from a mobile browser.
+
+## Features
+
+- **Clan Home:** Displays clan stats, capital coordinates, leadership roles, requirements, ROE notes, and one-click copyable clan chat tags.
+- **Clan Info & Costs:** Searchable, collapsible guides (Hero, Captains, Crypting, Stacking, Citadels, Events) and upgrade cost tables with shareable deep links to individual sections.
+- **Protected M & G Levels + Mobile Quick-Update Form:** Password-gated view with a mobile-friendly form that writes directly to your Google Sheet (no Google Sheets mobile app required).
+- **Embedded Google Sheets:** Live views for your **Event Tracker** and **Outlaws** spreadsheets.
+- **Clan Chests & Tools:** Direct link to your ClanChests invite tracker plus external *Total Battle* calculators.
+- **Multi-Language Support:** Built-in flag quick-switcher and Google Translate integration.
+
+---
+
+## Prerequisites
+
+1. A Google account.
+2. Three Google Sheets (or tabs) for your clan:
+   - **M and G Levels Sheet** (must use the exact 6-column layout below)
+   - **Event Tracker Sheet**
+   - **Outlaws Sheet**
+3. *(Optional)* Your [ClanChests](https://clanchests.com/) clan invite URL.
+
+---
+
+## Step 1: Prepare Your Google Sheets
+
+### A. M and G Levels Sheet Format
+Create a new Google Sheet and add these exact headers in **Row 1 (`A1:F1`)**:
+
+| Column A | Column B | Column C | Column D | Column E | Column F |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `Player` | `Away?` | `Left?` | `Date Last Updated` | `M Level (M before G)` | `G Level` |
+
+- Copy the **Spreadsheet ID** from the URL:
+  `https://docs.google.com/spreadsheets/d/`**`1AbCDefGhIjKlMnOpQrStUvWxYz1234567890`**`/edit`
+- Note the tab's `gid` number at the end of the URL (usually `0` for the first tab).
+- Set sharing to **Anyone with the link → Viewer** if you want the embedded preview frame to load without login prompts (the Apps Script backend writes to the sheet using your own Google account permissions).
+
+### B. Event Tracker & Outlaws Sheets
+1. Create or open your **Event Tracker** and **Outlaws** Google Sheets.
+2. Set sharing to **Anyone with the link → Viewer** (or **Editor** if you allow direct desktop edits).
+3. Copy each sheet's `/htmlview` link (for embedding) and `/edit` link (for opening in a new tab).
+
+---
+
+## Step 2: Create the Google Apps Script Project
+
+1. Go to [script.google.com](https://script.google.com/) and click **New project**.
+2. Rename the project at the top left (e.g., `Clan Portal`).
+3. Open `Code.gs`, delete the default `myFunction()`, and paste the contents of **`Code.gs`** from this repository.
+4. In the left sidebar next to **Files**, click **`+` → HTML**, name it **`Index`** (Apps Script automatically saves it as `Index.html`), and paste the contents of **`Index.html`** from this repository.
+
+---
+
+## Step 3: Configure Your Clan Settings
+
+### 1. Edit `Code.gs`
+At the top of `Code.gs`, update the `CONFIG` block:
+
+```javascript
+var CONFIG = {
+  PORTAL_TITLE: 'K123 [ABC] YOUR CLAN',
+  MG_SHEET_ID: 'PASTE_YOUR_MG_LEVELS_SHEET_ID_HERE',
+  MG_SHEET_GID: 0
+};
+```
+
+### 2. Edit `Index.html`
+At the top of the `<script>` tag in `Index.html`, update `PORTAL_CONFIG`:
+
+- **`mgLevelsAuth`**: Set your own clan username and password for the **M and G Levels** page.
+- **`links`**: Paste your Google Sheet URLs and your `https://clanchests.com/#invite=...` link.
+- **`clan`**: Update your clan name, kingdom, capital coordinates, leadership roles, requirements, and chat tags.
+
+---
+
+## Step 4: Publish as a Web App
+
+1. In the Apps Script editor, click **Deploy → New deployment**.
+2. Click the gear icon next to **Select type** and choose **Web app**.
+3. Configure the deployment settings:
+   - **Description:** `v1`
+   - **Execute as:** `Me` *(required so clan members can update the M & G Levels sheet without needing edit permissions on your Google Drive)*
+   - **Who has access:** `Anyone`
+4. Click **Deploy**.
+5. Click **Authorize access**, choose your Google account, and approve the Google Sheets permission prompt. *(If Google shows an "App isn't verified" warning for your personal script, click **Advanced → Go to Clan Portal (unsafe) → Allow**.)*
+6. Copy the **Web app URL** (ending in `/exec`).
+
+### Updating `portalAppUrl` for Section Deep-Linking
+1. Paste your new `/exec` URL into `PORTAL_CONFIG.portalAppUrl` inside `Index.html` and press **Ctrl + S**.
+2. Click **Deploy → Manage deployments → Edit (pencil icon) → Version: New version → Deploy**.
+3. Share the `/exec` URL in your clan chat or Discord.
+
+---
+
+## Troubleshooting
+
+- **`Script function not found: doGet`:** Ensure `Code.gs` contains `function doGet(e)` and that you deployed a **New version** after saving.
+- **Changes not showing up on the live site:** Editing code in Apps Script does not automatically update the live `/exec` link. Always go to **Deploy → Manage deployments → Edit → New version → Deploy** after making edits.
+- **M & G Levels form says permission denied:** Confirm **Execute as** is set to **Me** in your deployment settings and that `MG_SHEET_ID` in `Code.gs` matches your spreadsheet ID.
